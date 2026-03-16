@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Exercice Passé Composé • Sid KHALIFA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary: 262 83 67;
+        }
+        
+        body {
+            font-family: 'Poppins', system_ui, sans-serif;
+        }
+        
+        .title-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .option {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.2);
+        }
+        
+        .card {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .card:hover {
+            transform: scale(1.02);
+        }
+        
+        .tail-text {
+            background: linear-gradient(90deg, #a855f7, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen pb-20">
+    <!-- HEADER -->
+    <header class="sticky top-0 z-50 bg-zinc-900 border-b border-purple-500/30 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-8 py-6 flex items-center justify-between">
+            <div class="flex items-center gap-x-4">
+                <div class="w-14 h-14 bg-gradient-to-br from-purple-600 to-cyan-500 rounded-2xl flex items-center justify-center text-4xl shadow-inner">📚</div>
+                <div>
+                    <h1 class="title-font text-4xl font-bold tracking-tighter tail-text">EXERCICE DE SID KHALIFA</h1>
+                    <p class="text-purple-400 text-lg -mt-1">Passé composé • 3 groupes • Avoir &amp; Être</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-x-6">
+                <!-- SCORE BUTTON -->
+                <button onclick="showScoreModal()" 
+                        class="group flex items-center gap-x-3 bg-emerald-600 hover:bg-emerald-500 transition-all px-8 py-4 rounded-3xl font-semibold text-xl shadow-xl shadow-emerald-500/30">
+                    <span class="text-3xl">📊</span>
+                    <span>Mon score</span>
+                    <span id="live-score" class="bg-emerald-700 text-emerald-100 px-5 py-1 rounded-2xl font-mono text-2xl font-bold">0/25</span>
+                </button>
+
+                <!-- CORRIGÉ BUTTON -->
+                <button onclick="showCorrectionModal()" 
+                        class="group flex items-center gap-x-3 bg-amber-600 hover:bg-amber-500 transition-all px-8 py-4 rounded-3xl font-semibold text-xl shadow-xl shadow-amber-500/30">
+                    <span class="text-3xl">📝</span>
+                    <span>Voir le corrigé</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-5xl mx-auto px-6 pt-12">
+        <!-- INTRO -->
+        <div class="text-center mb-16">
+            <div class="inline-flex items-center gap-x-3 bg-zinc-900 border border-purple-500/50 rounded-3xl px-10 py-4 text-lg">
+                <span class="text-4xl">🎯</span>
+                <span class="font-medium text-purple-300">25 questions interactives • Niveau CM2</span>
+            </div>
+        </div>
+
+        <!-- QUESTIONS CONTAINER -->
+        <div id="questions-container" class="space-y-14"></div>
+
+        <!-- FOOTER BAR -->
+        <div class="fixed bottom-8 left-1/2 -translate-x-1/2 bg-zinc-900 border border-purple-500/30 rounded-3xl px-10 py-5 shadow-2xl flex items-center gap-x-8 text-sm">
+            <button onclick="resetExercise()" 
+                    class="flex items-center gap-x-2 text-zinc-400 hover:text-white transition">
+                <span class="text-2xl">🔄</span>
+                <span class="font-medium">Réinitialiser</span>
+            </button>
+            <div class="h-6 w-px bg-zinc-700"></div>
+            <p class="text-zinc-500 text-xs">Créé spécialement pour Sid KHALIFA • Copie ce fichier et ouvre-le dans ton navigateur</p>
+        </div>
+    </div>
+
+    <!-- SCORE MODAL -->
+    <div id="score-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xl z-[9999] flex items-center justify-center">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="bg-zinc-900 rounded-3xl max-w-md w-full mx-4 shadow-2xl border border-emerald-500 overflow-hidden">
+            <div class="bg-gradient-to-r from-emerald-600 to-cyan-500 px-8 py-6 text-center">
+                <h2 class="text-4xl font-bold text-white title-font">TON SCORE !</h2>
+            </div>
+            <div class="p-10 text-center">
+                <div id="final-score" class="text-8xl font-black font-mono text-emerald-400 mb-6">0/25</div>
+                <p id="score-message" class="text-2xl font-medium text-zinc-300"></p>
+            </div>
+            <div class="px-8 py-6 border-t border-zinc-700 flex gap-x-4">
+                <button onclick="closeScoreModal()" 
+                        class="flex-1 py-5 bg-zinc-800 hover:bg-zinc-700 rounded-2xl font-semibold text-lg">Fermer</button>
+                <button onclick="closeScoreModal(); resetExercise()" 
+                        class="flex-1 py-5 bg-emerald-600 hover:bg-emerald-500 rounded-2xl font-semibold text-lg">Recommencer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CORRIGÉ MODAL -->
+    <div id="correction-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-xl z-[9999] flex items-center justify-center">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="bg-zinc-900 rounded-3xl max-w-3xl w-full mx-4 shadow-2xl max-h-[85vh] overflow-hidden flex flex-col">
+            <div class="bg-gradient-to-r from-amber-600 to-orange-500 px-8 py-6 flex justify-between items-center">
+                <h2 class="text-3xl font-bold text-white title-font">📝 CORRIGÉ COMPLET</h2>
+                <button onclick="closeCorrectionModal()" class="text-white text-4xl leading-none">×</button>
+            </div>
+            <div id="correction-list" class="p-8 overflow-auto flex-1 text-lg"></div>
+            <div class="px-8 py-6 border-t border-zinc-700 text-center text-zinc-400 text-sm">
+                Bien joué ! Tu peux fermer cette fenêtre.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== DATA DES 25 QUESTIONS ====================
+        const questionsData = [
+            {
+                id: 1,
+                question: "Hier, je _____ un livre passionnant. (lire)",
+                options: ["ai lu", "ai lire", "ai lis", "ai lué"],
+                correct: "ai lu"
+            },
+            {
+                id: 2,
+                question: "Tu _____ à tes amis hier soir. (parler)",
+                options: ["as parlé", "as parler", "as parlais", "as parlée"],
+                correct: "as parlé"
+            },
+            {
+                id: 3,
+                question: "Il _____ à la musique toute la journée. (écouter)",
+                options: ["a écouté", "a écouter", "a écoutais", "a écoutée"],
+                correct: "a écouté"
+            },
+            {
+                id: 4,
+                question: "Nous _____ un film hier soir. (regarder)",
+                options: ["avons regardé", "avons regarder", "avons regardée", "avons regardés"],
+                correct: "avons regardé"
+            },
+            {
+                id: 5,
+                question: "Vous _____ le devoir avant la classe. (finir)",
+                options: ["avez fini", "avez finir", "avez finis", "avez finie"],
+                correct: "avez fini"
+            },
+            {
+                id: 6,
+                question: "Ils _____ un cadeau pour leur mère. (choisir)",
+                options: ["ont choisi", "ont choisir", "ont choisis", "ont choisie"],
+                correct: "ont choisi"
+            },
+            {
+                id: 7,
+                question: "Elle _____ beaucoup cette année. (grandir)",
+                options: ["a grandi", "a grandir", "a grandie", "a grandis"],
+                correct: "a grandi"
+            },
+            {
+                id: 8,
+                question: "Je _____ mes devoirs à la maison. (faire)",
+                options: ["ai fait", "ai faire", "ai fais", "ai faite"],
+                correct: "ai fait"
+            },
+            {
+                id: 9,
+                question: "Tu _____ la vérité à ton ami. (dire)",
+                options: ["as dit", "as dire", "as dis", "as dite"],
+                correct: "as dit"
+            },
+            {
+                id: 10,
+                question: "Il _____ un beau tableau au musée. (voir)",
+                options: ["a vu", "a voir", "a vis", "a vue"],
+                correct: "a vu"
+            },
+            {
+                id: 11,
+                question: "Nous _____ le train pour Paris. (prendre)",
+                options: ["avons pris", "avons prendre", "avons prenne", "avons prise"],
+                correct: "avons pris"
+            },
+            {
+                id: 12,
+                question: "Je _____ à l'école à pied aujourd'hui. (aller)",
+                options: ["suis allé", "ai allé", "suis allée", "ai aller"],
+                correct: "suis allé"
+            },
+            {
+                id: 13,
+                question: "Tu _____ en retard ce matin. (venir)",
+                options: ["es venu", "as venu", "es venue", "as venir"],
+                correct: "es venu"
+            },
+            {
+                id: 14,
+                question: "Il _____ très tôt ce matin. (partir)",
+                options: ["est parti", "a parti", "est partie", "a partir"],
+                correct: "est parti"
+            },
+            {
+                id: 15,
+                question: "Nous _____ à la fête samedi. (arriver)",
+                options: ["sommes arrivés", "avons arrivé", "sommes arrivé", "avons arrivés"],
+                correct: "sommes arrivés"
+            },
+            {
+                id: 16,
+                question: "Vous _____ pendant la récréation. (tomber)",
+                options: ["êtes tombés", "avez tombé", "êtes tombé", "avez tombés"],
+                correct: "êtes tombés"
+            },
+            {
+                id: 17,
+                question: "Elle _____ le 15 mai. (naître)",
+                options: ["est née", "a née", "est né", "a naître"],
+                correct: "est née"
+            },
+            {
+                id: 18,
+                question: "Ils _____ à la maison après l'école. (rentrer)",
+                options: ["sont rentrés", "ont rentré", "sont rentré", "ont rentrés"],
+                correct: "sont rentrés"
+            },
+            {
+                id: 19,
+                question: "Je _____ du cinéma hier soir. (sortir)",
+                options: ["suis sorti", "ai sorti", "suis sortie", "ai sortir"],
+                correct: "suis sorti"
+            },
+            {
+                id: 20,
+                question: "Il _____ l'escalier rapidement. (monter)",
+                options: ["est monté", "a monté", "est montée", "a monter"],
+                correct: "est monté"
+            },
+            {
+                id: 21,
+                question: "Elle _____ très contente hier. (devenir)",
+                options: ["est devenue", "a devenue", "est devenu", "a devenir"],
+                correct: "est devenue"
+            },
+            {
+                id: 22,
+                question: "Vous _____ en France l'année dernière. (rester)",
+                options: ["êtes restés", "avez resté", "êtes resté", "avez restés"],
+                correct: "êtes restés"
+            },
+            {
+                id: 23,
+                question: "Ils _____ un match de foot. (jouer)",
+                options: ["ont joué", "ont jouer", "ont joués", "ont jouée"],
+                correct: "ont joué"
+            },
+            {
+                id: 24,
+                question: "Tu _____ ton sac à l'école. (oublier)",
+                options: ["as oublié", "as oublier", "as oubliée", "as oubliés"],
+                correct: "as oublié"
+            },
+            {
+                id: 25,
+                question: "Elle _____ une belle chanson. (chanter)",
+                options: ["a chanté", "a chanter", "a chantée", "a chantés"],
+                correct: "a chanté"
+            }
+        ]
+
+        let correctCount = 0
+        let answeredQuestions = {}
+        let currentShuffled = {} // pour garder les options affichées
+
+        // Fonction shuffle
+        function shuffle(array) {
+            return array.sort(() => Math.random() - 0.5)
+        }
+
+        // Render toutes les questions
+        function renderQuestions() {
+            const container = document.getElementById('questions-container')
+            container.innerHTML = ''
+
+            questionsData.forEach((q, index) => {
+                const shuffledOptions = shuffle([...q.options])
+                currentShuffled[q.id] = shuffledOptions
+
+                const cardHTML = `
+                    <div id="card-${q.id}" 
+                         class="card bg-zinc-900 border border-zinc-700 rounded-3xl p-8 shadow-2xl hover:border-purple-500/50">
+                        <div class="flex items-start gap-x-6">
+                            <div class="w-10 h-10 bg-gradient-to-br from-purple-600 to-cyan-500 text-white font-bold rounded-2xl flex items-center justify-center flex-shrink-0 text-2xl">
+                                ${q.id}
+                            </div>
+                            <div class="flex-1">
+                                <p class="text-xl leading-relaxed text-white">${q.question}</p>
+                                
+                                <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4 options-container" id="opts-${q.id}">
+                                    <!-- options JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `
+
+                container.innerHTML += cardHTML
+
+                // Ajouter les options dynamiquement
+                setTimeout(() => {
+                    const optsContainer = document.getElementById(`opts-${q.id}`)
+                    shuffledOptions.forEach(opt => {
+                        const div = document.createElement('div')
+                        div.className = `option bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-zinc-100 rounded-2xl px-7 py-6 text-lg font-medium cursor-pointer flex items-center justify-center shadow-inner`
+                        div.textContent = opt
+                        div.onclick = () => handleAnswer(q.id, opt, div)
+                        optsContainer.appendChild(div)
+                    })
+                }, 10)
+            })
+        }
+
+        // Gestion de la réponse
+        function handleAnswer(qId, selected, clickedElement) {
+            const card = document.getElementById(`card-${qId}`)
+            const q = questionsData.find(item => item.id === qId)
+            
+            // Si déjà répondu → rien
+            if (answeredQuestions[qId]) return
+            answeredQuestions[qId] = true
+
+            const optionsContainer = card.querySelector('.options-container')
+            const allOptions = optionsContainer.querySelectorAll('div')
+
+            // Désactiver toutes les options
+            allOptions.forEach(opt => {
+                opt.style.pointerEvents = 'none'
+                opt.style.opacity = '0.85'
+            })
+
+            // Colorer la réponse choisie
+            if (selected === q.correct) {
+                clickedElement.classList.add('!bg-emerald-500', '!text-white', 'ring-4', 'ring-emerald-400')
+                correctCount++
+                updateLiveScore()
+            } else {
+                clickedElement.classList.add('!bg-red-600', '!text-white', 'ring-4', 'ring-red-400')
+                
+                // Highlight la bonne réponse
+                allOptions.forEach(opt => {
+                    if (opt.textContent.trim() === q.correct) {
+                        opt.classList.add('!bg-emerald-500', '!text-white', 'ring-4', 'ring-emerald-400')
+                    }
+                })
+            }
+        }
+
+        function updateLiveScore() {
+            document.getElementById('live-score').textContent = `${correctCount}/25`
+        }
+
+        // Modal Score
+        function showScoreModal() {
+            const modal = document.getElementById('score-modal')
+            const scoreEl = document.getElementById('final-score')
+            const messageEl = document.getElementById('score-message')
+            
+            scoreEl.textContent = `${correctCount}/25`
+            
+            if (correctCount === 25) {
+                messageEl.innerHTML = `🎉<br>PERFECT ! Tu es un champion du passé composé !`
+                messageEl.className = "text-3xl font-medium text-emerald-300"
+            } else if (correctCount >= 20) {
+                messageEl.textContent = "Excellent travail Sid ! Très bonne maîtrise."
+                messageEl.className = "text-3xl font-medium text-cyan-300"
+            } else if (correctCount >= 15) {
+                messageEl.textContent = "Bien joué ! Continue comme ça."
+                messageEl.className = "text-3xl font-medium text-amber-300"
+            } else {
+                messageEl.textContent = "Pas mal ! Relis les règles et retente !"
+                messageEl.className = "text-3xl font-medium text-orange-300"
+            }
+            
+            modal.classList.remove('hidden')
+            modal.classList.add('flex')
+        }
+
+        function closeScoreModal() {
+            const modal = document.getElementById('score-modal')
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+        }
+
+        // Modal Corrigé
+        function showCorrectionModal() {
+            const modal = document.getElementById('correction-modal')
+            const list = document.getElementById('correction-list')
+            list.innerHTML = ''
+
+            questionsData.forEach(q => {
+                const div = document.createElement('div')
+                div.className = "mb-8 bg-zinc-800 rounded-2xl p-6 border-l-8 border-amber-500"
+                div.innerHTML = `
+                    <div class="flex gap-x-4">
+                        <span class="font-bold text-amber-400 text-2xl w-8">${q.id}.</span>
+                        <div>
+                            <p class="text-zinc-300 text-base mb-3">${q.question}</p>
+                            <p class="font-semibold text-emerald-400 text-xl">✅ Réponse correcte : <span class="font-mono">${q.correct}</span></p>
+                        </div>
+                    </div>
+                `
+                list.appendChild(div)
+            })
+
+            modal.classList.remove('hidden')
+            modal.classList.add('flex')
+        }
+
+        function closeCorrectionModal() {
+            const modal = document.getElementById('correction-modal')
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+        }
+
+        // Réinitialiser tout
+        function resetExercise() {
+            if (!confirm("Réinitialiser tout l'exercice ?")) return
+            
+            correctCount = 0
+            answeredQuestions = {}
+            updateLiveScore()
+            
+            // Re-render
+            renderQuestions()
+            
+            // Fermer modals si ouverts
+            closeScoreModal()
+            closeCorrectionModal()
+        }
+
+        // Tailwind script ready
+        function initTailwind() {
+            // Le CDN gère tout seul
+        }
+
+        // Lancement
+        window.onload = function() {
+            initTailwind()
+            renderQuestions()
+            updateLiveScore()
+            
+            // Petit message de bienvenue
+            console.log('%c✅ Exercice de Sid KHALIFA prêt ! Amuse-toi bien !', 'color:#a855f7; font-size:13px')
+        }
+    </script>
+</body>
+</html>
